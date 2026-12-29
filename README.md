@@ -1,6 +1,8 @@
 cat > README.md <<'EOF'
 # AgentGuard
 
+![CI](https://github.com/squlzam/agentguard/actions/workflows/ci.yml/badge.svg)
+
 AgentGuard is a demo project based on my MSc dissertation. It controls which tools an AI agent can call, and for how long.
 
 ## Why
@@ -12,6 +14,7 @@ AI agents need least privilege. If an agent gets tricked by prompt injection, Ag
 - Deny by default: an agent can only use tools it has been granted.
 - Leases: a grant can expire after a set time.
 - Every check returns one of four reasons: `granted`, `not granted`, `unknown agent` or `lease expired`.
+- Every push runs tests, a dependency audit and CodeQL in GitHub Actions.
 
 ## Run it
 
