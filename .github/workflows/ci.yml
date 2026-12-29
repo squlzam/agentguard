@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-and-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci                                   # install exactly from package-lock
+      - run: npm test                                 # your 9 tests
+      - run: npm audit --omit=dev --audit-level=high  # SCA: fail on high risk production dependencies
