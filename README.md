@@ -39,4 +39,3 @@ npm test
 - Add authentication to AgentGuard itself
 - Keep an audit log of every decision
 EOF
-git add README.md && git commit -m "docs: add README" && git push
