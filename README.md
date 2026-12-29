@@ -1,23 +1,42 @@
+cat > README.md <<'EOF'
 # AgentGuard
 
-(One line: what is it?)
+AgentGuard is a demo project based on my MSc dissertation. It controls which tools an AI agent can call, and for how long.
 
 ## Why
-(Why do AI agents need a gatekeeper? Mention least privilege and prompt injection limiting the damage.)
+
+AI agents need least privilege. If an agent gets tricked by prompt injection, AgentGuard limits the damage it can do.
 
 ## How it works
-(Deny by default, leases that expire, and the four reasons: granted, not granted, unknown agent, lease expired.)
+
+- Deny by default: an agent can only use tools it has been granted.
+- Leases: a grant can expire after a set time.
+- Every check returns one of four reasons: `granted`, `not granted`, `unknown agent` or `lease expired`.
 
 ## Run it
+
+```bash
 npm install
 npm run start:dev
+```
 
 ## Try it
+
+```bash
 curl -X POST localhost:3000/check -H "Content-Type: application/json" \
   -d '{"agentId":"research-agent","tool":"web.search"}'
+```
 
 ## Test it
+
+```bash
 npm test
+```
 
 ## What's next
-(Pick 3 from the memorise card.)
+
+- Store leases in Redis so they survive a restart
+- Add authentication to AgentGuard itself
+- Keep an audit log of every decision
+EOF
+git add README.md && git commit -m "docs: add README" && git push
