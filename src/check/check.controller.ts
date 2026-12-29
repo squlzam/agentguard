@@ -1,5 +1,5 @@
 import { Body, Controller, Post } from '@nestjs/common';
-import { CheckService } from './check.service';
+import { CheckService } from './check.service.js';
 
 @Controller('check')
 export class CheckController {
